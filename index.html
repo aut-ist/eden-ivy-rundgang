@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1a19">
+<meta name="robots" content="noindex, nofollow">
+<title>Eden &amp; Ivy, Top 2 · Rundgang</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%231a1a19%22/%3E%3Crect x=%224%22 y=%224%22 width=%228%22 height=%228%22 fill=%22%23ffe600%22/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-D7z4xng6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C6oYQwFg.css">
+</head>
+<body>
+<div id="view"></div>
+
+<header id="top">
+  <div id="roomChip"><b id="roomName">Wohnküche</b><span id="sitName">21. März, 9 Uhr</span></div>
+  <div id="sliders">
+    <label title="Uhrzeit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><input type="range" id="rngHour" min="5" max="21" step="0.25" aria-label="Uhrzeit"><b id="lblHour">9:00</b></label>
+    <label title="Jahreszeit"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="range" id="rngMonth" min="1" max="12" step="1" aria-label="Monat"><b id="lblMonth">Mär</b></label>
+  </div>
+</header>
+<canvas id="mini" aria-label="Grundriss: hier bist du, antippen zum Springen"></canvas>
+
+<div id="hint" role="status" aria-live="polite"></div>
+<div id="mLabel" hidden></div>
+
+<div id="selBar" hidden>
+  <span id="selName">Sofa</span>
+  <button type="button" id="rotR" aria-label="Um 90 Grad drehen">⟳ 90°</button>
+  <button type="button" id="selDup" aria-label="Kopie">Kopie</button>
+  <button type="button" id="selDel" aria-label="Entfernen">Weg</button>
+  <button type="button" id="selUndo" aria-label="Rückgängig" disabled>↶</button>
+  <button type="button" id="selDone">Fertig</button>
+</div>
+
+<nav id="bar">
+  <button type="button" data-sheet="licht"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Licht</button>
+  <button type="button" data-sheet="boden"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 15h18M3 10h18M8 10v5M15 15v5M12 5h0M3 5h18M11 5v5M17 10v5M6 15v5"/></svg>Boden</button>
+  <button type="button" data-sheet="moebel"><svg viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2M19 17v2"/></svg>Möbel</button>
+  <button type="button" data-sheet="plan"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h8M11 4v12M15 12h6M15 12v8"/></svg>Plan</button>
+  <button type="button" data-sheet="mehr"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr</button>
+</nav>
+
+<section class="sheet" id="sheet-licht" hidden>
+  <h2>Licht nach Jahreszeit</h2>
+  <p class="note">Die Regler oben rechts stellen Uhrzeit und Monat stufenlos ein. Schnellwahl der gerechneten Stichtage:</p>
+  <div class="seg" id="segDate"></div>
+  <div class="seg" id="segHour"></div>
+  <p id="sunInfo" class="note"></p>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="chkTrees" checked> Bäume im Hof</label>
+  </div>
+  <p class="note">Licht gerechnet in Blender (Cycles) für klaren Himmel. Die direkte Sonne fällt live durch die Fenster, auch auf verschobene Möbel.</p>
+</section>
+
+<section class="sheet" id="sheet-boden" hidden>
+  <h2>Boden</h2>
+  <div class="swatches" id="floorSw"></div>
+</section>
+
+<section class="sheet" id="sheet-moebel" hidden>
+  <h2>Möbel</h2>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="chkFurn"> Möbel zeigen</label>
+    <button type="button" class="btn" id="btnReset">Möblierung laut Plan</button>
+    <button type="button" class="btn" id="btnEmpty">Alle weg</button>
+  </div>
+  <p class="note">Möbel antippen oder lange drücken, dann ziehen. Gelber Griff dreht in 15°-Schritten, an Wänden dockt es an, Maße zur Wand werden angezeigt, Rot heißt Überschneidung. Deine Anordnung bleibt auf diesem Gerät gespeichert.</p>
+  <p class="lbl">Dazustellen (erscheint vor dir)</p>
+  <div class="catalog" id="catalog"></div>
+</section>
+
+<section class="sheet" id="sheet-plan" hidden>
+  <h2>Grundriss</h2>
+  <canvas id="map" aria-label="Grundriss, Raum antippen zum Hineinspringen"></canvas>
+  <div class="rooms" id="roomList"></div>
+</section>
+
+<section class="sheet" id="sheet-mehr" hidden>
+  <h2>Weitlofgasse 9, Haus 2, Top 2</h2>
+  <p class="note">1. OG, 121,06 m² laut Plan. Modell aus Grundriss, Videos und Fotos. Ziehen zum Umsehen, doppelt tippen zum Gehen. Am Computer auch W A S D.</p>
+  <div class="row">
+    <button type="button" class="btn" id="btnMeasure" aria-pressed="false">Maßband</button>
+    <button type="button" class="btn" id="btnInfo">Bericht</button>
+  </div>
+  <p id="mOut" class="note"></p>
+  <p class="note" id="perfInfo"></p>
+</section>
+
+<div id="loading"><div class="lin"><b>Eden &amp; Ivy, Top 2</b><span id="loadText">Lädt …</span><div class="track"><div id="loadFill"></div></div></div></div>
+
+<section id="report" hidden>
+ <div class="in">
+  <button class="btn close" id="btnClose" type="button">Zurück zum Rundgang</button>
+  <h2>Top 2: Gartenseite am Vormittag, Westseite am Nachmittag. Im Dezember fast keine direkte Sonne, im Sommer nimmt das Laub dem Master die Morgensonne.</h2>
+  <h3>Flächen: Plan gegen Modell</h3>
+  <div class="scroll"><table id="tblArea"><thead><tr><th>Raum</th><th class="n">Plan m²</th><th class="n">Modell m²</th><th class="n">Abweichung</th></tr></thead><tbody></tbody></table></div>
+  <p id="areaSum"></p>
+  <h3>Stunden direkte Sonne pro Raum</h3>
+  <p>Gezählt wird jede Zeit, in der mindestens ein Viertel der Glasfläche des Raums direkt besonnt ist, in 10-Minuten-Schritten, mit und ohne Bäume. Gegengeprüft mit Shadowmap Home. Belaubte Kronen sind im Modell ganz dicht, die Werte mit Bäumen also eher etwas zu streng.</p>
+  <div class="scroll"><table id="tblSun"><thead><tr><th>Raum</th><th class="n">Dez mit</th><th class="n">Dez ohne</th><th class="n">März mit</th><th class="n">März ohne</th><th class="n">Juni mit</th><th class="n">Juni ohne</th><th class="n">Sept. mit</th><th class="n">Sept. ohne</th></tr></thead><tbody></tbody></table></div>
+  <h3>Annahmen</h3>
+  <ul>
+   <li>Lichte Raumhöhe 3,00 m. Fenster bodentief, 2,65 m hoch, Rahmen anthrazit wie im Fassadenvideo, Glasgeländer außen.</li>
+   <li>Garten-Innenhof im Osten (98°), Vorraum-Seite im Westen. Gegenüber die Rückseite von Haus 1, rund 17,4 m hoch.</li>
+   <li>Bäume aus den Videos der Maklerin: zwei Fichten (20 und 16 m), Blaufichte, gefiederte Laubbäume bis 18 m. Laub Mai bis Oktober, November bis April kahl.</li>
+   <li>Licht für klaren Himmel gerechnet. Am 21.12. um 17 Uhr ist die Sonne untergegangen, dann brennen warmweiße Deckenspots.</li>
+   <li>Möblierung nach Einzeichnung im Grundriss, nicht eure Möbel. Küche fest eingebaut angenommen.</li>
+  </ul>
+  <h3>Fragen an Makler oder Bauträger</h3>
+  <ul>
+   <li>Lichte Raumhöhe nach abgehängter Decke, je Raum und im Bad.</li>
+   <li>Ist die Küche im Kaufpreis, und welche Geräte?</li>
+   <li>Zählt der Vorplatz vor dem Master zum Schrankraum (8,00 m²)?</li>
+   <li>Wer pflegt die Laubbäume vor der Gartenfassade, dürfen sie zurückgeschnitten werden?</li>
+   <li>Bleiben die großen Fichten? Baumschutz oder geplante Fällungen?</li>
+   <li>Was wird auf dem Wintergarten unter den Hoffenstern gebaut?</li>
+   <li>Welche Parkettvariante ist Standard, welche Aufpreis? Rahmenfarbe innen?</li>
+  </ul>
+ </div>
+</section>
+</body>
+</html>
