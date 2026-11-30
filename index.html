@@ -3,46 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1a1a19">
+<meta name="theme-color" content="#f7f4ee">
 <meta name="robots" content="noindex, nofollow">
 <title>Eden &amp; Ivy, Top 2 · Rundgang</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%231a1a19%22/%3E%3Crect x=%224%22 y=%224%22 width=%228%22 height=%228%22 fill=%22%23ffe600%22/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-DIqgt25Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C6oYQwFg.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f7f4ee%22/%3E%3Cpath d=%22M16 25c0-7 3-12 9-15-1 7-4 11-9 15zm0 0c0-6-3-10-8-12 0 6 3 10 8 12z%22 fill=%22%232f4a3a%22/%3E%3C/svg%3E">
+<meta name="description" content="Rundgang durch Eden &amp; Ivy, Top 2: Licht nach Jahreszeit, Boden und Möbel ausprobieren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&amp;display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CZcuzG6k.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BlINSycq.css">
 </head>
 <body>
 <div id="view"></div>
 
 <header id="top">
-  <div id="roomChip"><b id="roomName">Wohnküche</b><span id="sitName">21. März, 9 Uhr</span></div>
-  <div id="sliders">
-    <label title="Uhrzeit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><input type="range" id="rngHour" min="5" max="21" step="0.25" aria-label="Uhrzeit"><b id="lblHour">9:00</b></label>
-    <label title="Jahreszeit"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="range" id="rngMonth" min="1" max="12" step="1" aria-label="Monat"><b id="lblMonth">Mär</b></label>
+  <div id="roomChip" class="glass"><b id="roomName">Wohnküche</b><span id="sitName">21. März, 9 Uhr</span></div>
+  <div id="sliders" class="glass">
+    <label title="Uhrzeit"><span class="ic" data-ic="sun"></span><input type="range" id="rngHour" min="5" max="21" step="0.25" aria-label="Uhrzeit"><b id="lblHour">9:00</b></label>
+    <label title="Jahreszeit"><span class="ic" data-ic="calendar"></span><input type="range" id="rngMonth" min="1" max="12" step="1" aria-label="Monat"><b id="lblMonth">Mär</b></label>
   </div>
 </header>
-<canvas id="mini" aria-label="Grundriss: hier bist du, antippen zum Springen"></canvas>
+<canvas id="mini" class="glass" aria-label="Grundriss: hier bist du, antippen zum Springen"></canvas>
 
 <div id="hint" role="status" aria-live="polite"></div>
 <div id="mLabel" hidden></div>
 
-<div id="selBar" hidden>
+<div id="selBar" class="glass" hidden>
   <span id="selName">Sofa</span>
-  <button type="button" id="rotR" aria-label="Um 90 Grad drehen">⟳ 90°</button>
-  <button type="button" id="selDup" aria-label="Kopie">Kopie</button>
-  <button type="button" id="selDel" aria-label="Entfernen">Weg</button>
-  <button type="button" id="selUndo" aria-label="Rückgängig" disabled>↶</button>
-  <button type="button" id="selDone">Fertig</button>
+  <button type="button" id="rotR" aria-label="Um 90 Grad drehen" title="Um 90° drehen"><span class="ic" data-ic="rotate"></span></button>
+  <button type="button" id="selDup" aria-label="Kopie" title="Kopie"><span class="ic" data-ic="copy"></span></button>
+  <button type="button" id="selDel" aria-label="Entfernen" title="Entfernen"><span class="ic" data-ic="trash"></span></button>
+  <button type="button" id="selUndo" aria-label="Rückgängig" title="Rückgängig" disabled><span class="ic" data-ic="undo"></span></button>
+  <button type="button" id="selDone" aria-label="Fertig" title="Fertig"><span class="ic" data-ic="check"></span></button>
 </div>
 
-<nav id="bar">
-  <button type="button" data-sheet="licht"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Licht</button>
-  <button type="button" data-sheet="boden"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 15h18M3 10h18M8 10v5M15 15v5M12 5h0M3 5h18M11 5v5M17 10v5M6 15v5"/></svg>Boden</button>
-  <button type="button" data-sheet="moebel"><svg viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2M19 17v2"/></svg>Möbel</button>
-  <button type="button" data-sheet="plan"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h8M11 4v12M15 12h6M15 12v8"/></svg>Plan</button>
-  <button type="button" data-sheet="mehr"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr</button>
+<nav id="bar" class="glass" aria-label="Einstellungen">
+  <button type="button" data-sheet="licht"><span class="ic" data-ic="sun"></span>Licht</button>
+  <button type="button" data-sheet="boden"><span class="ic" data-ic="floor"></span>Boden</button>
+  <button type="button" data-sheet="moebel"><span class="ic" data-ic="chair"></span>Möbel</button>
+  <button type="button" data-sheet="plan"><span class="ic" data-ic="plan"></span>Plan</button>
+  <button type="button" data-sheet="mehr"><span class="ic" data-ic="more"></span>Mehr</button>
 </nav>
 
-<section class="sheet" id="sheet-licht" hidden>
+<section class="sheet glass" id="sheet-licht" hidden>
   <h2>Licht nach Jahreszeit</h2>
   <p class="note">Die Regler oben rechts stellen Uhrzeit und Monat stufenlos ein. Schnellwahl der gerechneten Stichtage:</p>
   <div class="seg" id="segDate"></div>
@@ -54,30 +58,30 @@
   <p class="note">Licht gerechnet in Blender (Cycles) für klaren Himmel. Die direkte Sonne fällt live durch die Fenster, auch auf verschobene Möbel.</p>
 </section>
 
-<section class="sheet" id="sheet-boden" hidden>
+<section class="sheet glass" id="sheet-boden" hidden>
   <h2>Boden</h2>
   <div class="swatches" id="floorSw"></div>
 </section>
 
-<section class="sheet" id="sheet-moebel" hidden>
+<section class="sheet glass" id="sheet-moebel" hidden>
   <h2>Möbel</h2>
   <div class="row">
     <label class="chk"><input type="checkbox" id="chkFurn"> Möbel zeigen</label>
     <button type="button" class="btn" id="btnReset">Möblierung laut Plan</button>
     <button type="button" class="btn" id="btnEmpty">Alle weg</button>
   </div>
-  <p class="note">Möbel antippen oder lange drücken, dann ziehen. Gelber Griff dreht in 15°-Schritten, an Wänden dockt es an, Maße zur Wand werden angezeigt, Rot heißt Überschneidung. Deine Anordnung bleibt auf diesem Gerät gespeichert.</p>
-  <p class="lbl">Dazustellen (erscheint vor dir)</p>
+  <p class="note">Möbel antippen oder lange drücken, dann ziehen. Der runde Griff dreht in 15° Schritten. An Wänden dockt das Möbel an, beim Ziehen stehen die Abstände zur Wand da, rot heißt Überschneidung. Deine Anordnung bleibt auf diesem Gerät gespeichert.</p>
+  <p class="note">Dazustellen, erscheint vor dir:</p>
   <div class="catalog" id="catalog"></div>
 </section>
 
-<section class="sheet" id="sheet-plan" hidden>
+<section class="sheet glass" id="sheet-plan" hidden>
   <h2>Grundriss</h2>
   <canvas id="map" aria-label="Grundriss, Raum antippen zum Hineinspringen"></canvas>
   <div class="rooms" id="roomList"></div>
 </section>
 
-<section class="sheet" id="sheet-mehr" hidden>
+<section class="sheet glass" id="sheet-mehr" hidden>
   <h2>Weitlofgasse 9, Haus 2, Top 2</h2>
   <p class="note">1. OG, 121,06 m² laut Plan. Modell aus Grundriss, Videos und Fotos. Ziehen zum Umsehen, doppelt tippen zum Gehen. Am Computer auch W A S D.</p>
   <div class="row">
@@ -88,7 +92,7 @@
   <p class="note" id="perfInfo"></p>
 </section>
 
-<div id="loading"><div class="lin"><b>Eden &amp; Ivy, Top 2</b><span id="loadText">Lädt …</span><div class="track"><div id="loadFill"></div></div></div></div>
+<div id="loading"><div class="lin"><div class="mark">EDEN <i>&amp;</i> IVY</div><span>Top 2 · Weitlofgasse 9</span><div class="track"><div id="loadFill"></div></div><span id="loadText">Lädt …</span></div></div>
 
 <section id="report" hidden>
  <div class="in">
