@@ -777,12 +777,12 @@
    }
   }
  ],
- "ankleide": {
-  "file": "lm/ankleide.ktx2",
+ "licht": {
+  "file": "lm/licht.ktx2",
   "scale": [
-   0.94691,
-   4.93741,
-   0.33228
+   1.66583,
+   12.97811,
+   3.79035
   ]
  }
 }
