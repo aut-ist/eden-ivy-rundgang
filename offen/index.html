@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>if(!/[?&](room|view|shot|sit|m|h|boden|licht|ankleide|spiegel|sr|kueche|z16|z13|wk)=/.test(location.search)){(function(d){var s=d[innerWidth<innerHeight?'hoch':'quer'],i=new Image();i.src='./assets/'+s.bild;window.START={d:d,bild:i}})({"hoch":{"bild":"start_hoch_56323140.webp","W":480,"H":844,"x":-240,"y":-325,"w":480,"h":650,"namen":[["vr","Vorraum","Vorraum, hineingehen",136.7,-34.4],["gang","Gang","Gang, hineingehen",43.5,-29.4],["ar","Abstell","Abstellraum, hineingehen",91,30.9],["wc","WC","WC, hineingehen",44.3,30.9],["bad2","Bad","Bad beim Zimmer 16, hineingehen",68.4,86.3],["z16","Zimmer 16","Zimmer 16 m², hineingehen",91.2,194.5],["wk","Wohnküche","Wohnküche offen, hineingehen",-46.7,54.6],["z12","Master","Schlafzimmer Master 12 m², hineingehen",-103.3,-186],["sr","Ankleide","Schrankraum mit Vorplatz, hineingehen",2,-202.7],["bad1","Bad Master","Bad Master, hineingehen",105.5,-212.3]]},"quer":{"bild":"start_quer_4ec2ac46.webp","W":1440,"H":900,"x":-580,"y":-380,"w":1160,"h":760,"namen":[["vr","Vorraum","Vorraum, hineingehen",-65.7,-211.6],["gang","Gang","Gang, hineingehen",-58.1,-63.5],["ar","Abstell","Abstellraum, hineingehen",45.3,-138.6],["wc","WC","WC, hineingehen",45.7,-64.3],["bad2","Bad","Bad beim Zimmer 16, hineingehen",139.3,-102],["z16","Zimmer 16","Zimmer 16 m², hineingehen",317.7,-136.1],["wk","Wohnküche","Wohnküche offen, hineingehen",87.5,83.5],["z12","Master","Schlafzimmer Master 12 m², hineingehen",-343.8,182.8],["sr","Ankleide","Schrankraum mit Vorplatz, hineingehen",-367.5,3.8],["bad1","Bad Master","Bad Master, hineingehen",-377.8,-166.1]]}})}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ee">
@@ -10,9 +11,9 @@
 <meta name="description" content="Rundgang durch Eden &amp; Ivy, Top 2: Licht nach Jahreszeit, Boden und Möbel ausprobieren.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&amp;display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CwggzeQK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DA8vVoC2.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script type="module" crossorigin src="./assets/index-9OHKRDHB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D_DycPsA.css">
 </head>
 <body>
 <div id="view"></div>
@@ -111,6 +112,26 @@
 </section>
 
 <div id="loading"><div class="lin"><div class="mark">EDEN <i>&amp;</i> IVY</div><span>Top 2 · Weitlofgasse 9</span><div class="track"><div id="loadFill"></div></div><span id="loadText">Lädt …</span><p class="tip">Bitte Bildschirm auf volle Helligkeit stellen</p></div></div>
+<script>
+// Startbild: gleiche Lage wie oben.js stellen() (Grundfläche im freien Feld, 124 px oben, 92 px unten). Ein Tipp auf einen Raum wird gemerkt
+if (window.START) (function (S) {
+  var L = document.getElementById('loading'), box = document.createElement('div'), T = document.createElement('p'); box.id = 'startNamen'; T.id = 'startText'; T.textContent = 'Du kannst schon einen Raum antippen';
+  function mass(W, H) { var h = W < H, bw = h ? 10.52 : 16.62, bh = h ? 16.62 : 10.52, t = Math.tan(11 * Math.PI / 180); return H / (2 * t * (Math.max(bw * 1.05 / 2 * H / (t * W), bh * 1.05 / 2 * H / (t * Math.max(160, H - 216))) + 2.45)); }
+  function lage() {
+    var W = innerWidth, H = innerHeight, s = S.d[W < H ? 'hoch' : 'quer'], k = mass(W, H) / mass(s.W, s.H), x = W / 2, y = H / 2 + 16, st = S.bild.style;
+    if (S.bild.src.indexOf(s.bild) < 0) S.bild.src = './assets/' + s.bild;
+    st.width = s.w * k + 'px'; st.left = x + s.x * k + 'px'; st.top = y + s.y * k + 'px';
+    box.textContent = ''; s.namen.forEach(function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.id = n[0]; b.textContent = n[1]; b.setAttribute('aria-label', n[2]); b.style.transform = 'translate(-50%, -50%) translate(' + (x + n[3] * k) + 'px, ' + (y + n[4] * k) + 'px)';
+      if (S.raum === n[0]) b.className = 'an'; b.onclick = function () { S.raum = n[0]; T.textContent = 'Öffnet gleich: ' + n[1]; [].forEach.call(box.children, function (c) { c.className = c === b ? 'an' : ''; }); }; box.appendChild(b);
+    });
+  }
+  S.weg = function () { removeEventListener('resize', lage); };
+  S.bild.alt = 'Die Wohnung von oben'; S.bild.id = 'startBild'; S.bild.draggable = false;
+  function da() { if (L.classList.contains('done') || L.classList.contains('start')) return; lage(); addEventListener('resize', lage); L.insertBefore(S.bild, L.firstChild); L.appendChild(box); L.querySelector('.lin').appendChild(T); L.classList.add('start'); }
+  if (S.bild.complete && S.bild.naturalWidth) da(); else S.bild.onload = da;
+})(window.START);
+</script>
 <div id="brightTip" role="dialog" aria-labelledby="brightTitle" hidden><span class="ico" id="brightIco"></span><h2 id="brightTitle">Bildschirm ganz hell stellen</h2><p>Der Rundgang zeigt das Licht so, wie es in der Wohnung wirkt. Mit gedimmtem Bildschirm sehen die Räume dunkler und trüber aus als in echt.</p><button class="btn primary" id="brightOk" type="button">Verstanden</button></div>
 
 <section id="report" hidden>
